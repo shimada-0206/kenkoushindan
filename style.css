@@ -1,23 +1,23 @@
 /* ベーススタイル */
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* フォント変更 */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
     padding: 20px;
-    max-width: 850px; /* 最大幅を少し広げる */
+    max-width: 850px; 
     margin: 0 auto; 
-    background-color: #f8f9fa; /* 背景色をより明るく */
+    background-color: #f8f9fa; 
     color: #343a40;
 }
 h2 {
     text-align: center;
-    color: #0056b3; /* 青を少し落ち着いた色に */
+    color: #0056b3; 
     border-bottom: 3px solid #0056b3;
     padding-bottom: 15px;
     margin-bottom: 30px;
-    font-weight: 600; /* 太字 */
+    font-weight: 600; 
 }
 hr {
     border: none;
-    border-top: 1px dashed #ced4da; /* 点線に変更 */
+    border-top: 1px dashed #ced4da; 
     margin: 25px 0;
 }
 
@@ -25,17 +25,17 @@ hr {
 .question-block {
     margin-bottom: 25px;
     padding: 20px;
-    border-left: 5px solid #007bff; /* 左側に太い線 */
-    border-radius: 8px; /* 角を丸く */
+    border-left: 5px solid #007bff; 
+    border-radius: 8px; 
     background-color: white;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* 影を加えて立体感を出す */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
     transition: box-shadow 0.3s;
 }
 .question-block:hover {
-    box-shadow: 0 6px 12px rgba(0,0,0,0.15); /* マウスオーバーで影を濃く */
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15); 
 }
 .question-block strong {
-    color: #495057; /* 質問文の色 */
+    color: #495057; 
     font-size: 1.1em;
     display: block;
     margin-bottom: 15px;
@@ -43,7 +43,8 @@ hr {
 
 /* ラジオボタン（選択肢）の装飾 */
 label {
-    display: block;
+    display: flex; 
+    align-items: center;
     margin-bottom: 8px;
     cursor: pointer;
     padding: 10px 15px;
@@ -52,25 +53,38 @@ label {
     border: 1px solid #e9ecef;
 }
 label:hover {
-    background-color: #e2f0ff; /* マウスオーバーで淡い青色 */
+    background-color: #e2f0ff; 
     border-color: #007bff;
 }
-/* 選択済みラジオボタンのスタイル */
+input[type="radio"] {
+    margin-right: 10px;
+    width: 1.2em;
+    height: 1.2em;
+}
+label span {
+    transition: color 0.2s, font-weight 0.2s;
+}
 input[type="radio"]:checked + span { 
     font-weight: bold;
     color: #007bff;
 }
 
-/* ボタンの装飾 */
+/* ボタン群のスタイル */
+.button-group {
+    text-align: center; /* ボタンを中央寄せ */
+    margin: 30px 0;
+}
+
+/* 診断ボタンの装飾 */
 #submit-quiz {
-    display: block;
-    width: 60%; /* 幅を少し広げる */
-    margin: 30px auto;
+    display: inline-block; /* 横並び */
+    width: 45%; 
+    margin: 0 10px;
     padding: 15px 25px;
-    background-color: #20c997; /* 視認性の高いグリーン */
+    background-color: #20c997; 
     color: white;
     border: none;
-    border-radius: 50px; /* 角丸を強調 */
+    border-radius: 50px; 
     cursor: pointer;
     font-size: 1.2em;
     font-weight: bold;
@@ -80,12 +94,35 @@ input[type="radio"]:checked + span {
 }
 #submit-quiz:hover {
     background-color: #17a67f;
-    transform: translateY(-2px); /* わずかに浮き上がらせる */
+    transform: translateY(-2px); 
 }
 #submit-quiz:disabled {
     background-color: #6c757d;
     cursor: not-allowed;
 }
+
+/* リセットボタンの装飾 (新規) */
+#reset-quiz {
+    display: inline-block; /* 横並び */
+    width: 45%; 
+    margin: 0 10px;
+    padding: 15px 25px;
+    background-color: #ffc107; /* 黄色系 */
+    color: #343a40;
+    border: none;
+    border-radius: 50px; 
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: background-color 0.3s, transform 0.2s;
+}
+#reset-quiz:hover {
+    background-color: #e0a800;
+    transform: translateY(-2px);
+}
+
 
 /* 結果表示エリアの装飾 */
 #results {
@@ -93,7 +130,7 @@ input[type="radio"]:checked + span {
     padding: 30px;
     border: 4px solid #17a67f;
     border-radius: 12px;
-    background-color: #e9fbf4; /* 淡いグリーン背景 */
+    background-color: #e9fbf4; 
     box-shadow: 0 8px 16px rgba(0,0,0,0.2);
     text-align: center;
 }
@@ -129,12 +166,13 @@ input[type="radio"]:checked + span {
     .question-block {
         padding: 15px;
         font-size: 0.9em; 
-        border-left-width: 3px; /* 左線の太さ調整 */
+        border-left-width: 3px; 
     }
-    #submit-quiz {
-        width: 100%; /* ボタンを画面幅いっぱいに広げる */
-        margin: 20px 0;
-        font-size: 1.1em;
+    /* スマホではボタンを縦に並べる */
+    #submit-quiz, #reset-quiz {
+        display: block; 
+        width: 100%; 
+        margin: 10px 0; 
         border-radius: 8px;
     }
     #results {

@@ -1,16 +1,14 @@
 $(document).ready(function() {
 
-    // 「健診準備度をチェックする」ボタンがクリックされたときの処理
+    // ------------------------------------
+    // 「チェックする」ボタンの処理
+    // ------------------------------------
     $('#submit-quiz').on('click', function() {
         
         let totalScore = 0;
         let allAnswered = true;
         let finalMessage = "";
         const numQuestions = 10;
-        
-        // ------------------------------------
-        // 1. 各質問の回答（点数）を取得し、合計
-        // ------------------------------------
         
         for (let i = 1; i <= numQuestions; i++) {
             const $checkedInput = $(`input[name="q${i}"]:checked`);
@@ -23,19 +21,13 @@ $(document).ready(function() {
             totalScore += score; 
         }
         
-        // ------------------------------------
-        // 2. 未回答チェック
-        // ------------------------------------
         if (!allAnswered) {
             alert('すべての質問に回答してください。');
             $('#results').addClass('hidden');
             return;
         }
 
-        // ------------------------------------
-        // 3. 合計点に基づいた最終結果の判定 (100点満点)
-        // ------------------------------------
-        
+        // 合計点に基づいた最終結果の判定
         if (totalScore >= 90) {
             finalMessage = "🥇 **【準備万端！パーフェクト】** 素晴らしい！健診の正確性を高めるための準備が完璧です。この高い意識を維持して、安心して健診に臨んでください。";
         } 
@@ -49,21 +41,36 @@ $(document).ready(function() {
             finalMessage = "🚨 **【緊急見直しが必要】** 健診結果が不正確になる可能性が高いです。特に絶食・飲酒・服薬の指示を確認し、正確な診断のため健診日を変更することも含めて検討してください。";
         }
 
-        // ------------------------------------
-        // 4. 結果の表示（診断メッセージのみ）
-        // ------------------------------------
-        // 点数表示は行いません
+        // 結果の表示
         $('#final-result-message').html(finalMessage);
-
         $('#results').removeClass('hidden');
 
-        // 結果エリアまでスムーズにスクロール
+        // フォームとボタンの無効化
+        $('#quiz-form input').prop('disabled', true);
+        $('#submit-quiz').prop('disabled', true).text('チェック完了');
+        
         $('html, body').animate({
             scrollTop: $('#results').offset().top
         }, 500);
+    });
 
-        // フォームを回答済みとして無効化する
-        $('#quiz-form input').prop('disabled', true);
-        $('#submit-quiz').prop('disabled', true).text('チェック完了');
+    // ------------------------------------
+    // 「リセット」ボタンの処理 (新規)
+    // ------------------------------------
+    $('#reset-quiz').on('click', function() {
+        // 1. ラジオボタンの選択をすべて解除
+        $('#quiz-form input[type="radio"]').prop('checked', false);
+
+        // 2. 結果表示エリアを非表示にする
+        $('#results').addClass('hidden');
+
+        // 3. フォームの無効化を解除し、ボタンを元に戻す
+        $('#quiz-form input').prop('disabled', false);
+        $('#submit-quiz').prop('disabled', false).text('健診準備度をチェックする');
+
+        // 4. アンケート上部までスクロールを戻す
+        $('html, body').animate({
+            scrollTop: 0
+        }, 300);
     });
 });
