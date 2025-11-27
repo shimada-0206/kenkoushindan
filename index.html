@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>健康診断前チェック</title>
+    <link rel="stylesheet" href="style.css"> 
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="sample.js" defer></script>
+</head>
+<body>
+
+    <h2>🏥 健康診断前チェックリスト (10問)</h2>
+    <form id="quiz-form">
+        <div class="question-block">
+            <p><strong>Q1. 健診前10時間以上の絶食・絶飲（水以外）を守っていますか？</strong></p>
+            <label><input type="radio" name="q1" value="10"> はい、指示通り完全に守っています</label>
+            <label><input type="radio" name="q1" value="5"> 水以外の飲み物を少量摂取しました</label>
+            <label><input type="radio" name="q1" value="0"> 食事やジュースを摂ってしまいました</label>
+        </div>
+        <hr>
+
+        <div class="question-block">
+            <p><strong>Q2. 健診前日は飲酒を控えましたか？</strong></p>
+            <label><input type="radio" name="q2" value="10"> はい、完全に控えました</label>
+            <label><input type="radio" name="q2" value="5"> 少量のお酒を飲みました</label>
+            <label><input type="radio" name="q2" value="0"> いつも通り多めに飲酒しました</label>
+        </div>
+        <hr>
+
+        <div class="question-block">
+            <p><strong>Q3. 健診前日は十分な睡眠（7時間程度）を取りましたか？</strong></p>
+            <label><input type="radio" name="q3" value="10"> はい、十分な睡眠時間を確保しました</label>
+            <label><input type="radio" name="q3" value="5"> 少し寝不足ですが、支障はない程度です</label>
+            <label><input type="radio" name="q3" value="0"> 徹夜に近い、または極度の寝不足です</label>
+        </div>
+        <hr>
+
+        <div class="question-block">
+            <p><strong>Q4. 健診当日の服薬・サプリメントについて、医師の指示を確認しましたか？</strong></p>
+            <label><input type="radio" name="q4" value="10"> はい、指示に従って服用・中断しています</label>
+            <label><input type="radio" name="q4" value="5"> 特に確認せず、いつも通り服用しました</label>
+            <label><input type="radio" name="q4" value="0"> 指示を無視して、すべて服用しました</label>
+        </div>
+        <hr>
+
+        <div class="question-block">
+            <p><strong>Q5. 健診前日は激しい運動を控えましたか？</strong></p>
+            <label><input type="radio" name="q5" value="10"> はい、控えました</label>
+            <label><input type="radio" name="q5" value="5"> 通常の運動量でした</label>
+            <label><input type="radio" name="q5" value="0"> 健診前日に非常に激しい運動をしました</label>
+        </div>
+        <hr>
+
+        <div class="question-block">
+            <p><strong>Q6. 問診票や保険証などの必要書類を全て揃えましたか？</strong></p>
+            <label><input type="radio" name="q6" value="10"> はい、記入・準備済みです</label>
+            <label><input type="radio" name="q6" value="5"> 書類は持っているが、未記入のものがある</label>
+            <label><input type="radio" name="q6" value="0"> 書類の一部が見つからない</label>
+        </div>
+        <hr>
+
+        <div class="question-block">
+            <p><strong>Q7. 過去の健診結果で指摘された異常値を把握していますか？</strong></p>
+            <label><input type="radio" name="q7" value="10"> はい、把握しており、医師に伝える準備がある</label>
+            <label><input type="radio" name="q7" value="5"> 記憶にあるが、詳細までは覚えていない</label>
+            <label><input type="radio" name="q7" value="0"> 全く覚えていない、または過去の健診を受けていない</label>
+        </div>
+        <hr>
+
+        <div class="question-block">
+            <p><strong>Q8. 健診に適した脱ぎ着しやすい服装で来ましたか？</strong></p>
+            <label><input type="radio" name="q8" value="10"> はい、ボタンなどが少ない服装です</label>
+            <label><input type="radio" name="q8" value="5"> 着にくい服装だが、問題ない</label>
+            <label><input type="radio" name="q8" value="0"> 検査の妨げになるような服装（例：ボディスーツ、厚手のタートルネック）である</label>
+        </div>
+        <hr>
+
+        <div class="question-block">
+            <p><strong>Q9. 今回の健診で受ける予定の検査項目を理解していますか？</strong></p>
+            <label><input type="radio" name="q9" value="10"> はい、全て把握しています</label>
+            <label><input type="radio" name="q9" value="5"> 主な項目だけは覚えている</label>
+            <label><input type="radio" name="q9" value="0"> 全く把握していません</label>
+        </div>
+        <hr>
+
+        <div class="question-block">
+            <p><strong>Q10. 健診を「自分の健康を見直す機会」として捉えていますか？</strong></p>
+            <label><input type="radio" name="q10" value="10"> はい、結果を活かして改善するつもりです</label>
+            <label><input type="radio" name="q10" value="5"> 義務として受けている</label>
+            <label><input type="radio" name="q10" value="0"> 早く終わらせたいと思っている</label>
+        </div>
+        <hr>
+
+        <button type="button" id="submit-quiz">健診準備度をチェックする</button>
+    </form>
+
+    <div id="results" class="hidden">
+        <h3>✅ 健康診断準備度 診断結果</h3>
+        <p id="final-result-message"></p>
+        <p class="summary">このチェックリストは簡易的なものです。正確な診断については、健診機関の指示に従ってください。</p>
+    </div>
+</body>
+</html>

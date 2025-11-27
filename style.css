@@ -1,0 +1,144 @@
+/* ベーススタイル */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* フォント変更 */
+    padding: 20px;
+    max-width: 850px; /* 最大幅を少し広げる */
+    margin: 0 auto; 
+    background-color: #f8f9fa; /* 背景色をより明るく */
+    color: #343a40;
+}
+h2 {
+    text-align: center;
+    color: #0056b3; /* 青を少し落ち着いた色に */
+    border-bottom: 3px solid #0056b3;
+    padding-bottom: 15px;
+    margin-bottom: 30px;
+    font-weight: 600; /* 太字 */
+}
+hr {
+    border: none;
+    border-top: 1px dashed #ced4da; /* 点線に変更 */
+    margin: 25px 0;
+}
+
+/* 質問ブロックの装飾 */
+.question-block {
+    margin-bottom: 25px;
+    padding: 20px;
+    border-left: 5px solid #007bff; /* 左側に太い線 */
+    border-radius: 8px; /* 角を丸く */
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* 影を加えて立体感を出す */
+    transition: box-shadow 0.3s;
+}
+.question-block:hover {
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15); /* マウスオーバーで影を濃く */
+}
+.question-block strong {
+    color: #495057; /* 質問文の色 */
+    font-size: 1.1em;
+    display: block;
+    margin-bottom: 15px;
+}
+
+/* ラジオボタン（選択肢）の装飾 */
+label {
+    display: block;
+    margin-bottom: 8px;
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 4px;
+    transition: background-color 0.2s, border-color 0.2s;
+    border: 1px solid #e9ecef;
+}
+label:hover {
+    background-color: #e2f0ff; /* マウスオーバーで淡い青色 */
+    border-color: #007bff;
+}
+/* 選択済みラジオボタンのスタイル */
+input[type="radio"]:checked + span { 
+    font-weight: bold;
+    color: #007bff;
+}
+
+/* ボタンの装飾 */
+#submit-quiz {
+    display: block;
+    width: 60%; /* 幅を少し広げる */
+    margin: 30px auto;
+    padding: 15px 25px;
+    background-color: #20c997; /* 視認性の高いグリーン */
+    color: white;
+    border: none;
+    border-radius: 50px; /* 角丸を強調 */
+    cursor: pointer;
+    font-size: 1.2em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: background-color 0.3s, transform 0.2s;
+}
+#submit-quiz:hover {
+    background-color: #17a67f;
+    transform: translateY(-2px); /* わずかに浮き上がらせる */
+}
+#submit-quiz:disabled {
+    background-color: #6c757d;
+    cursor: not-allowed;
+}
+
+/* 結果表示エリアの装飾 */
+#results {
+    margin-top: 40px;
+    padding: 30px;
+    border: 4px solid #17a67f;
+    border-radius: 12px;
+    background-color: #e9fbf4; /* 淡いグリーン背景 */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+    text-align: center;
+}
+#results h3 {
+    color: #17a67f;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+#final-result-message {
+    font-size: 1.1em;
+    line-height: 1.8;
+    color: #343a40;
+    font-weight: 500;
+}
+.hidden {
+    display: none;
+}
+.summary {
+    font-size: 0.85em;
+    color: #868e96;
+    margin-top: 20px;
+    font-style: italic;
+}
+
+
+/* ------------------------------------------- */
+/* 📱 スマートフォン（幅767px以下）用のスタイル調整 */
+/* ------------------------------------------- */
+@media screen and (max-width: 767px) {
+    body {
+        padding: 10px; 
+    }
+    .question-block {
+        padding: 15px;
+        font-size: 0.9em; 
+        border-left-width: 3px; /* 左線の太さ調整 */
+    }
+    #submit-quiz {
+        width: 100%; /* ボタンを画面幅いっぱいに広げる */
+        margin: 20px 0;
+        font-size: 1.1em;
+        border-radius: 8px;
+    }
+    #results {
+        padding: 20px;
+        border-width: 3px;
+    }
+}
