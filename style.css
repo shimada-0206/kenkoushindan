@@ -180,3 +180,62 @@ input[type="radio"]:checked + span {
         border-width: 3px;
     }
 }
+
+
+/* 警告項目の詳細表示スタイル */
+#warning-details-container {
+    background-color: #fff3cd; /* 薄い警告色 */
+    border: 1px solid #ffda6a;
+    border-radius: 6px;
+    padding: 15px;
+    margin: 20px auto 30px auto;
+    max-width: 90%; 
+    text-align: left; /* リストを左寄せ */
+}
+#warning-details-container h4 {
+    color: #856404; /* 濃い警告色 */
+    font-size: 1.1em;
+    margin-top: 0;
+    border-bottom: 1px dashed #ffda6a;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+}
+.warning-list {
+    list-style-type: none; /* リストの記号を消す */
+    padding: 0;
+    margin: 0;
+}
+.warning-list li {
+    margin-bottom: 10px;
+    padding-left: 10px;
+    position: relative;
+    font-size: 0.95em;
+}
+.warning-list li::before {
+    content: "✖"; /* 記号としてバツマークを使用 */
+    color: #dc3545; /* 赤色 */
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+}
+.low-score-detail {
+    display: block;
+    font-size: 0.9em;
+    color: #6c757d;
+    font-style: italic;
+    margin-top: 3px;
+}
+
+/* 警告項目の詳細表示スタイル (追記) */
+
+/* 新しいアドバイステキストのスタイル */
+.specific-advice-text {
+    background-color: #f7e0e0; /* 薄い赤系の背景 */
+    color: #495057; 
+    border-left: 3px solid #dc3545; /* 赤いバー */
+    padding: 8px 10px;
+    margin: 5px 0 0 0;
+    font-size: 0.9em;
+    line-height: 1.5;
+}
